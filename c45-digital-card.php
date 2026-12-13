@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       C45 Digital Card
  * Description:       Digital business cards with a QR code. Scanning the code opens a mobile profile page with a one-tap "Save Contact" button, booking link, social links and an optional "share your info" form.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Canvas 45 Web Design
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'C45DC_VERSION', '1.0.0' );
+define( 'C45DC_VERSION', '1.0.1' );
 define( 'C45DC_FILE', __FILE__ );
 define( 'C45DC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'C45DC_URL', plugin_dir_url( __FILE__ ) );

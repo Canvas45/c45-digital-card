@@ -22,8 +22,8 @@ body.c45-card-page{margin:0;background:var(--c45-bg);color:var(--c45-text);font:
 .c45-icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 /* Hero band + logo */
-.c45-hero{background:var(--c45-accent);height:148px;display:flex;align-items:flex-start;justify-content:center;padding:22px 24px 0}
-.c45-logo{max-height:44px;max-width:70%;width:auto;height:auto;object-fit:contain;background:rgba(255,255,255,.94);padding:8px 14px;border-radius:10px}
+.c45-hero{background:var(--c45-accent);height:162px;display:flex;align-items:flex-start;justify-content:center;padding:22px 24px 0}
+.c45-logo{max-height:58px;max-width:70%;width:auto;height:auto;object-fit:contain;background:rgba(255,255,255,.94);padding:8px 14px;border-radius:10px}
 
 /* Profile */
 .c45-profile{text-align:center;padding:0 24px 8px;margin-top:-68px}
