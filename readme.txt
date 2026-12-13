@@ -37,10 +37,10 @@ because administrators can still change the card address.
 == Updates ==
 Sites check GitHub (Canvas45/c45-digital-card) for new versions and show them on the Plugins screen
 like any other update. To release one:
-1. Raise the Version line in c45-digital-card.php and the Stable tag here, and push.
-2. On GitHub, publish a release tagged with the version (e.g. v1.2.0) and attach the plugin zip
-   (a zip with a c45-digital-card folder inside).
-While the repository is private, each site needs a read-only GitHub token in wp-config.php:
+1. Raise the Version line in c45-digital-card.php and the Stable tag here, and commit to main.
+2. Move the "stable" branch to that commit: git push origin main:stable
+Sites only follow "stable", so work in progress on main never reaches them.
+If the repository is ever made private, each site needs a read-only GitHub token in wp-config.php:
   define( 'C45DC_GITHUB_TOKEN', 'github_pat_...' );
 
 == Caching ==
@@ -51,7 +51,7 @@ If a caching plugin is on, exclude "?vcard=1" from the cache (most skip query st
 * Card address locks once a card is published (administrators can still change it, with a warning).
 * New Card Editor role so clients can edit only their own card.
 * "Card owner" box to assign a card to a user, and a "How to edit" help page.
-* Updates from GitHub releases.
+* Updates from GitHub (the stable branch).
 = 1.0.1 =
 * Larger logo on the card.
 = 1.0.0 =
