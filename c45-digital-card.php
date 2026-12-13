@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       C45 Digital Card
  * Description:       Digital business cards with a QR code. Scanning the code opens a mobile profile page with a one-tap "Save Contact" button, booking link, social links and an optional "share your info" form.
- * Version:           1.0.1
+ * Version:           1.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Canvas 45 Web Design
@@ -15,12 +15,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'C45DC_VERSION', '1.0.1' );
+define( 'C45DC_VERSION', '1.1.0' );
 define( 'C45DC_FILE', __FILE__ );
 define( 'C45DC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'C45DC_URL', plugin_dir_url( __FILE__ ) );
 define( 'C45DC_CPT', 'c45_card' );
 define( 'C45DC_LEAD_CPT', 'c45_card_lead' );
+
+require_once C45DC_DIR . 'includes/access.php';
+require_once C45DC_DIR . 'includes/updates.php';
 
 /* -------------------------------------------------------------------------
  * Field definitions
@@ -193,7 +196,10 @@ function c45dc_register_post_types() {
 			'has_archive'         => false,
 			'menu_icon'           => 'dashicons-id-alt',
 			'menu_position'       => 25,
-			'supports'            => array( 'title' ),
+			'supports'            => array( 'title', 'author' ),
+			'capability_type'     => array( 'c45_card', 'c45_cards' ),
+			'capabilities'        => array( 'create_posts' => 'create_c45_cards' ),
+			'map_meta_cap'        => true,
 			'rewrite'             => array(
 				'slug'       => 'card',
 				'with_front' => false,
@@ -224,6 +230,7 @@ function c45dc_register_post_types() {
 
 register_activation_hook( __FILE__, 'c45dc_activate' );
 function c45dc_activate() {
+	c45dc_sync_roles();
 	c45dc_register_post_types();
 	flush_rewrite_rules();
 }
@@ -327,7 +334,7 @@ function c45dc_render_qr_box( $post ) {
 	echo '<p class="c45dc-qr-url"><a href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . esc_html( $url ) . '</a></p>';
 	echo '<p><button type="button" class="button c45dc-qr-png">' . esc_html__( 'Download PNG', 'c45-digital-card' ) . '</button> ';
 	echo '<button type="button" class="button c45dc-qr-svg">' . esc_html__( 'Download SVG', 'c45-digital-card' ) . '</button></p>';
-	echo '<p class="description">' . esc_html__( 'Use the SVG for print (business cards, signs, name badges). The code points to this page, so it keeps working when you edit your details. Changing the card name can change the address, so set the name once and leave it.', 'c45-digital-card' ) . '</p>';
+	echo '<p class="description">' . esc_html__( 'Use the SVG for print (business cards, signs, name badges). The code points to this page, so it keeps working when you edit your details. The address is locked once the card is published.', 'c45-digital-card' ) . '</p>';
 	echo '</div>';
 }
 

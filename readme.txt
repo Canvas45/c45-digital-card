@@ -1,5 +1,6 @@
 === C45 Digital Card ===
-Version: 1.0.1
+Version: 1.1.0
+Stable tag: 1.1.0
 Requires at least: 6.0
 Requires PHP: 7.4
 
@@ -10,8 +11,8 @@ with your photo, phone, email, website, booking link and social profiles.
 == Setup ==
 1. Plugins > Add New > Upload Plugin, choose the zip, then Activate.
 2. Go to Digital Cards > Add New Card.
-3. Type the card name at the top (it sets the web address, e.g. /card/sheila-mcrae/). Set it once and leave it,
-   because changing it can change the address your printed QR codes point to.
+3. Type the card name at the top (it sets the web address, e.g. /card/sheila-mcrae/). Once the card is
+   published, the address is locked for everyone except administrators, so printed QR codes keep working.
 4. Fill in your details, choose a headshot and logo, pick your brand color, then Publish.
 5. In the "QR code" box on the right, download the SVG (for print) or PNG (for screens and email signatures).
 
@@ -23,8 +24,35 @@ with your photo, phone, email, website, booking link and social profiles.
 - Optional: add a GA4 Measurement ID to track views, save_contact, book_click and lead_submit.
 - "Test contact file" in the cards list downloads the .vcf so you can check what gets saved.
 
-== Clients later ==
-Each card is its own entry, so add a card per person, or install the plugin on a client's own site.
+== Client logins ==
+1. Users > Add New: create a user for the client with the "Card Editor" role.
+2. Open their card and pick them in the "Card owner" box on the right, then Update.
+3. When they log in, they go straight to their card. They can change their details, headshot, logo
+   and color, and download their QR code. They can't create or delete cards, change the address,
+   see other cards, see leads, or edit anything else on the site.
+4. Digital Cards > How to edit has short instructions written for clients.
+Give clients a Card Editor login for card changes, even if they also have an administrator login,
+because administrators can still change the card address.
+
+== Updates ==
+Sites check GitHub (Canvas45/c45-digital-card) for new versions and show them on the Plugins screen
+like any other update. To release one:
+1. Raise the Version line in c45-digital-card.php and the Stable tag here, and push.
+2. On GitHub, publish a release tagged with the version (e.g. v1.2.0) and attach the plugin zip
+   (a zip with a c45-digital-card folder inside).
+While the repository is private, each site needs a read-only GitHub token in wp-config.php:
+  define( 'C45DC_GITHUB_TOKEN', 'github_pat_...' );
 
 == Caching ==
 If a caching plugin is on, exclude "?vcard=1" from the cache (most skip query strings by default).
+
+== Changelog ==
+= 1.1.0 =
+* Card address locks once a card is published (administrators can still change it, with a warning).
+* New Card Editor role so clients can edit only their own card.
+* "Card owner" box to assign a card to a user, and a "How to edit" help page.
+* Updates from GitHub releases.
+= 1.0.1 =
+* Larger logo on the card.
+= 1.0.0 =
+* First version.
