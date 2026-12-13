@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       C45 Digital Card
  * Description:       Digital business cards with a QR code. Scanning the code opens a mobile profile page with a one-tap "Save Contact" button, booking link, social links and an optional "share your info" form.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Canvas 45 Web Design
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'C45DC_VERSION', '1.1.0' );
+define( 'C45DC_VERSION', '1.1.1' );
 define( 'C45DC_FILE', __FILE__ );
 define( 'C45DC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'C45DC_URL', plugin_dir_url( __FILE__ ) );
@@ -387,6 +387,33 @@ function c45dc_template( $template ) {
 		return C45DC_DIR . 'templates/card.php';
 	}
 	return $template;
+}
+
+/* -------------------------------------------------------------------------
+ * Keep card pages out of search engines
+ * ---------------------------------------------------------------------- */
+
+// Robots header for the card page and the ?vcard download.
+add_action( 'template_redirect', 'c45dc_noindex_header', 1 );
+function c45dc_noindex_header() {
+	if ( is_singular( C45DC_CPT ) && ! headers_sent() ) {
+		header( 'X-Robots-Tag: noindex, nofollow', true );
+	}
+}
+
+// WordPress core sitemap.
+add_filter( 'wp_sitemaps_post_types', 'c45dc_sitemap_post_types' );
+function c45dc_sitemap_post_types( $post_types ) {
+	unset( $post_types[ C45DC_CPT ] );
+	return $post_types;
+}
+
+// Yoast SEO sitemap.
+add_filter( 'wpseo_sitemap_exclude_post_type', 'c45dc_sitemap_exclude', 10, 2 );
+// Rank Math sitemap.
+add_filter( 'rank_math/sitemap/exclude_post_type', 'c45dc_sitemap_exclude', 10, 2 );
+function c45dc_sitemap_exclude( $exclude, $post_type ) {
+	return C45DC_CPT === $post_type ? true : $exclude;
 }
 
 add_action( 'template_redirect', 'c45dc_maybe_send_vcard' );

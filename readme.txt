@@ -1,6 +1,6 @@
 === C45 Digital Card ===
 Version: 1.1.0
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 Requires at least: 6.0
 Requires PHP: 7.4
 
@@ -47,6 +47,8 @@ If the repository is ever made private, each site needs a read-only GitHub token
 If a caching plugin is on, exclude "?vcard=1" from the cache (most skip query strings by default).
 
 == Changelog ==
+= 1.1.1 =
+* Card pages are hidden from search engines (robots noindex tag and header) and left out of the WordPress, Yoast and Rank Math sitemaps.
 = 1.1.0 =
 * Card address locks once a card is published (administrators can still change it, with a warning).
 * New Card Editor role so clients can edit only their own card.

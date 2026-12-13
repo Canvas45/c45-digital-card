@@ -58,6 +58,7 @@ $c45_icon = function ( $name ) use ( $c45_icons ) {
 <head>
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
 <title><?php echo esc_html( $c45_name . ( $c45_subtitle ? ' | ' . $c45_subtitle : '' ) ); ?></title>
 <meta name="description" content="<?php echo esc_attr( wp_strip_all_tags( $c45_desc ) ); ?>">
 <meta name="theme-color" content="<?php echo esc_attr( $c45_accent ); ?>">
