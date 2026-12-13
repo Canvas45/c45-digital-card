@@ -1,0 +1,95 @@
+/* C45 Digital Card — card page */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+	--c45-accent:#1f5f6b;
+	--c45-on-accent:#fff;
+	--c45-bg:#f3f4f2;
+	--c45-surface:#fff;
+	--c45-text:#1b1d1f;
+	--c45-muted:#5b6166;
+	--c45-line:#e3e5e2;
+	--c45-radius:14px;
+	--c45-font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+html{-webkit-text-size-adjust:100%}
+body.c45-card-page{margin:0;background:var(--c45-bg);color:var(--c45-text);font:16px/1.5 var(--c45-font);-webkit-font-smoothing:antialiased}
+.c45-card{max-width:480px;margin:0 auto;background:var(--c45-surface);min-height:100vh;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+@media (min-width:520px){
+	body.c45-card-page{padding:32px 16px}
+	.c45-card{min-height:0;border-radius:24px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.08)}
+}
+
+.c45-icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Hero band + logo */
+.c45-hero{background:var(--c45-accent);height:148px;display:flex;align-items:flex-start;justify-content:center;padding:22px 24px 0}
+.c45-logo{max-height:44px;max-width:70%;width:auto;height:auto;object-fit:contain;background:rgba(255,255,255,.94);padding:8px 14px;border-radius:10px}
+
+/* Profile */
+.c45-profile{text-align:center;padding:0 24px 8px;margin-top:-68px}
+.c45-avatar{width:136px;height:136px;margin:0 auto 14px;border-radius:50%;border:4px solid var(--c45-surface);background:var(--c45-accent);color:var(--c45-on-accent);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.c45-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.c45-name{font-size:1.65rem;line-height:1.2;margin:0 0 4px;font-weight:700;letter-spacing:-.01em}
+.c45-title{margin:0;font-weight:500}
+.c45-company{margin:0;color:var(--c45-muted)}
+.c45-location{margin:6px 0 0;color:var(--c45-muted);font-size:.9rem;display:inline-flex;align-items:center;gap:4px}
+.c45-location .c45-icon{width:16px;height:16px}
+
+/* Buttons */
+.c45-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;padding:14px 20px;border-radius:var(--c45-radius);font:600 1.05rem/1.2 var(--c45-font);text-decoration:none;cursor:pointer;border:2px solid var(--c45-accent);transition:transform .08s ease,filter .15s ease}
+.c45-btn:active{transform:scale(.985)}
+.c45-btn-primary{background:var(--c45-accent);color:var(--c45-on-accent)}
+.c45-btn-primary:hover{filter:brightness(1.08)}
+.c45-btn-outline{background:transparent;color:var(--c45-text)}
+.c45-btn-outline .c45-icon{color:var(--c45-accent)}
+.c45-btn-outline:hover{background:color-mix(in srgb,var(--c45-accent) 8%,transparent)}
+.c45-profile .c45-btn-primary{margin-top:22px}
+
+/* Quick actions */
+.c45-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:10px;margin-top:14px}
+.c45-actions a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:var(--c45-radius);background:var(--c45-bg);color:var(--c45-text);text-decoration:none;font-size:.85rem;font-weight:500;min-height:64px}
+.c45-actions a .c45-icon{width:22px;height:22px;color:var(--c45-accent)}
+.c45-actions a:hover{background:color-mix(in srgb,var(--c45-accent) 10%,var(--c45-bg))}
+
+/* Sections */
+.c45-section{padding:18px 24px 0}
+.c45-bio p{margin:0;color:var(--c45-text);text-align:center}
+.c45-h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--c45-muted);margin:8px 0 10px;font-weight:600}
+.c45-muted{color:var(--c45-muted);margin:0 0 12px}
+.c45-small{font-size:.85rem}
+
+/* Social links */
+.c45-links{list-style:none;margin:0;padding:0;border:1px solid var(--c45-line);border-radius:var(--c45-radius);overflow:hidden}
+.c45-links li+li{border-top:1px solid var(--c45-line)}
+.c45-links a{display:flex;align-items:center;justify-content:space-between;padding:15px 16px;color:var(--c45-text);text-decoration:none;font-weight:500;min-height:52px}
+.c45-links a .c45-icon{color:var(--c45-muted);width:18px;height:18px}
+.c45-links a:hover{background:var(--c45-bg)}
+
+/* Lead form */
+.c45-share{border-top:1px solid var(--c45-line);margin-top:26px;padding-top:24px}
+.c45-form{display:grid;gap:12px}
+.c45-form label{display:grid;gap:5px;font-size:.9rem;font-weight:500}
+.c45-form input,.c45-form textarea{width:100%;font:16px/1.4 var(--c45-font);padding:12px 14px;border:1.5px solid var(--c45-line);border-radius:10px;background:#fff;color:var(--c45-text)}
+.c45-form input:focus,.c45-form textarea:focus{outline:none;border-color:var(--c45-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--c45-accent) 22%,transparent)}
+.c45-req{color:#b3261e}
+.c45-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.c45-notice{padding:12px 14px;border-radius:10px;margin-bottom:12px;font-weight:500}
+.c45-notice.is-ok{background:#e7f4ea;color:#1d5b2c}
+.c45-notice.is-error{background:#fdecea;color:#8a1c15}
+
+/* Tools row */
+.c45-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:26px}
+.c45-tool{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:1px solid var(--c45-line);background:transparent;border-radius:var(--c45-radius);font:500 .92rem var(--c45-font);color:var(--c45-text);cursor:pointer}
+.c45-tool:hover{background:var(--c45-bg)}
+
+/* QR dialog */
+.c45-qr-dialog{border:0;border-radius:22px;padding:28px 24px 20px;width:min(92vw,360px);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.c45-qr-dialog::backdrop{background:rgba(15,18,20,.6)}
+.c45-qr-name{font-weight:700;font-size:1.1rem;margin:0 0 14px}
+.c45-qr-code svg{width:100%;height:auto;display:block}
+.c45-qr-close{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;background:transparent;border-radius:50%;cursor:pointer;color:var(--c45-muted);display:flex;align-items:center;justify-content:center}
+.c45-qr-close:hover{background:var(--c45-bg)}
+.c45-qr-dialog .c45-muted{margin:12px 0 0}
+
+a:focus-visible,button:focus-visible{outline:3px solid var(--c45-accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
