@@ -270,6 +270,8 @@ function c45dc_render_help_page() {
 		<p><?php esc_html_e( 'Click Choose image under Headshot or Logo, upload the new picture, then click Update. A square photo works best for your headshot. For the logo, crop it close to its edges and use a transparent background so it shows up as large as possible.', 'c45-digital-card' ); ?></p>
 		<h2><?php esc_html_e( 'Change your brand color', 'c45-digital-card' ); ?></h2>
 		<p><?php esc_html_e( 'Pick a color under Brand color, then click Update. Button text switches between black and white automatically so it stays easy to read.', 'c45-digital-card' ); ?></p>
+		<h2><?php esc_html_e( 'Change your theme', 'c45-digital-card' ); ?></h2>
+		<p><?php esc_html_e( 'Under Theme, pick Light, Dim or Dark, then click Update. Auto matches each visitor\'s phone, so people in dark mode see the dark version.', 'c45-digital-card' ); ?></p>
 		<h2><?php esc_html_e( 'Download your QR code', 'c45-digital-card' ); ?></h2>
 		<p><?php esc_html_e( 'In the QR code box on the right of your card, click Download SVG for printing (business cards, signs, name badges) or Download PNG for email signatures and social media.', 'c45-digital-card' ); ?></p>
 		<h2><?php esc_html_e( 'Your card address', 'c45-digital-card' ); ?></h2>

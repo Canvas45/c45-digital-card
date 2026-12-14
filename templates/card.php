@@ -18,6 +18,7 @@ $c      = function ( $key ) use ( $c45_id ) {
 $c45_name     = c45dc_display_name( $c45_id );
 $c45_accent   = $c( 'accent' ) ? $c( 'accent' ) : '#1f5f6b';
 $c45_on       = c45dc_contrast_text( $c45_accent );
+$c45_theme    = in_array( $c( 'theme' ), array( 'light', 'dim', 'dark', 'auto' ), true ) ? $c( 'theme' ) : 'light';
 $c45_photo    = $c( 'photo_id' ) ? wp_get_attachment_image_url( (int) $c( 'photo_id' ), 'medium' ) : '';
 $c45_logo     = $c( 'logo_id' ) ? wp_get_attachment_image_url( (int) $c( 'logo_id' ), 'medium' ) : '';
 $c45_url      = get_permalink();
@@ -54,7 +55,7 @@ $c45_icon = function ( $name ) use ( $c45_icons ) {
 	return '<svg class="c45-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' . $c45_icons[ $name ] . '</svg>';
 };
 ?><!doctype html>
-<html <?php language_attributes(); ?>>
+<html <?php language_attributes(); ?> data-c45-theme="<?php echo esc_attr( $c45_theme ); ?>">
 <head>
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

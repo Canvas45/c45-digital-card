@@ -10,3 +10,14 @@
 .c45dc-image-preview img{width:80px;height:80px;object-fit:cover;border-radius:6px;border:1px solid #dcdcde;display:block;margin-bottom:8px;background:#f6f7f7}
 .c45dc-qr-image svg{width:100%;height:auto;display:block;background:#fff}
 .c45dc-qr-url{word-break:break-all;font-size:12px}
+.c45dc-type-choice{grid-column:1/-1}
+.c45dc-choices{border:0;margin:0;padding:0}
+.c45dc-choices legend{font-weight:500;margin-bottom:6px;padding:0}
+.c45dc-choice{display:inline-flex;align-items:center;gap:6px;margin:0 8px 6px 0;padding:8px 14px;border:1px solid #c3c4c7;border-radius:6px;cursor:pointer;font-weight:500}
+.c45dc-choice input{margin:0}
+.c45dc-choice-light{background:#fff;color:#1b1d1f}
+.c45dc-choice-dim{background:#1c2733;color:#e7ebef;border-color:#1c2733}
+.c45dc-choice-dark{background:#0b0b0c;color:#f2f2f2;border-color:#0b0b0c}
+.c45dc-choice-auto{background:linear-gradient(90deg,#fff 50%,#0b0b0c 50%);color:#1b1d1f}
+.c45dc-choice-auto span{background:#fff;padding:0 4px;border-radius:3px}
+.c45dc-choice:has(input:checked){outline:2px solid #2271b1;outline-offset:2px}
