@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       C45 Digital Card
  * Description:       Digital business cards with a QR code. Scanning the code opens a mobile profile page with a one-tap "Save Contact" button, booking link, social links and an optional "share your info" form.
- * Version:           1.1.1
+ * Version:           1.2.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Canvas 45 Web Design
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'C45DC_VERSION', '1.1.1' );
+define( 'C45DC_VERSION', '1.2.0' );
 define( 'C45DC_FILE', __FILE__ );
 define( 'C45DC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'C45DC_URL', plugin_dir_url( __FILE__ ) );
@@ -58,11 +58,23 @@ function c45dc_field_groups() {
 			),
 		),
 		'look'    => array(
-			'label'  => __( 'Photo, logo and color', 'c45-digital-card' ),
+			'label'  => __( 'Photo, logo, color and theme', 'c45-digital-card' ),
 			'fields' => array(
 				'photo_id' => array( 'label' => 'Headshot', 'type' => 'image', 'help' => 'Square works best, at least 400 × 400 px. Also saved into the contact.' ),
 				'logo_id'  => array( 'label' => 'Logo', 'type' => 'image', 'help' => 'Shown at the top of the card. A wide logo on a transparent background works best.' ),
 				'accent'   => array( 'label' => 'Brand color', 'type' => 'color', 'default' => '#1f5f6b' ),
+				'theme'    => array(
+					'label'   => 'Theme',
+					'type'    => 'choice',
+					'default' => 'light',
+					'options' => array(
+						'light' => 'Light',
+						'dim'   => 'Dim',
+						'dark'  => 'Dark',
+						'auto'  => 'Auto',
+					),
+					'help'    => 'Auto follows the visitor\'s phone: light in light mode, dark in dark mode.',
+				),
 			),
 		),
 		'booking' => array(
@@ -305,6 +317,21 @@ function c45dc_render_field( $post_id, $key, $field ) {
 			echo '</div>';
 			break;
 
+		case 'choice':
+			echo '<fieldset class="c45dc-choices">';
+			printf( '<legend>%s</legend>', esc_html( $field['label'] ) );
+			foreach ( $field['options'] as $opt_value => $opt_label ) {
+				printf(
+					'<label class="c45dc-choice c45dc-choice-%1$s"><input type="radio" name="%2$s" value="%1$s" %3$s> <span>%4$s</span></label>',
+					esc_attr( $opt_value ),
+					esc_attr( $name ),
+					checked( $opt_value, $value, false ),
+					esc_html( $opt_label )
+				);
+			}
+			echo '</fieldset>';
+			break;
+
 		case 'color':
 			printf( '<label for="%s">%s</label>', esc_attr( $id ), esc_html( $field['label'] ) );
 			printf( '<input type="text" id="%s" name="%s" value="%s" class="c45dc-color" data-default-color="%s">', esc_attr( $id ), esc_attr( $name ), esc_attr( $value ), esc_attr( $field['default'] ) );
@@ -357,6 +384,9 @@ function c45dc_save_card( $post_id, $post ) {
 			continue;
 		}
 		$value = c45dc_sanitize( $field['type'], $input[ $key ] );
+		if ( 'choice' === $field['type'] && ! isset( $field['options'][ $value ] ) ) {
+			$value = $field['default'];
+		}
 		if ( 'ga4_id' === $key && '' !== $value && ! preg_match( '/^G-[A-Z0-9]{4,20}$/i', $value ) ) {
 			$value = '';
 		}

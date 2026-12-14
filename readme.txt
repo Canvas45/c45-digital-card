@@ -1,6 +1,6 @@
 === C45 Digital Card ===
-Version: 1.1.0
-Stable tag: 1.1.1
+Version: 1.2.0
+Stable tag: 1.2.0
 Requires at least: 6.0
 Requires PHP: 7.4
 
@@ -13,7 +13,7 @@ with your photo, phone, email, website, booking link and social profiles.
 2. Go to Digital Cards > Add New Card.
 3. Type the card name at the top (it sets the web address, e.g. /card/sheila-mcrae/). Once the card is
    published, the address is locked for everyone except administrators, so printed QR codes keep working.
-4. Fill in your details, choose a headshot and logo, pick your brand color, then Publish.
+4. Fill in your details, choose a headshot and logo, pick your brand color and theme (Light, Dim, Dark or Auto), then Publish.
 5. In the "QR code" box on the right, download the SVG (for print) or PNG (for screens and email signatures).
 
 == Using it ==
@@ -47,6 +47,8 @@ If the repository is ever made private, each site needs a read-only GitHub token
 If a caching plugin is on, exclude "?vcard=1" from the cache (most skip query strings by default).
 
 == Changelog ==
+= 1.2.0 =
+* New Theme setting: Light, Dim, Dark, or Auto (follows the visitor's phone). Existing cards stay Light.
 = 1.1.1 =
 * Card pages are hidden from search engines (robots noindex tag and header) and left out of the WordPress, Yoast and Rank Math sitemaps.
 = 1.1.0 =

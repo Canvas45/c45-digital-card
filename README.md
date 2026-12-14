@@ -12,6 +12,7 @@ Built for web designers who want to give clients a digital card that lives on th
 - QR code download (SVG for print, PNG for screens) that never changes when details change
 - Optional "Share your info with me" form: leads are emailed and saved in WordPress
 - Brand color with automatic black or white button text for readability
+- Light, Dim and Dark themes, plus Auto to match the visitor's phone
 - Optional GA4 tracking for views, contact saves, booking clicks and leads
 - **Card Editor role** so clients can log in and edit only their own card
 - **Address lock** so a published card's address can't change and break printed QR codes
