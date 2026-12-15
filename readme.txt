@@ -1,6 +1,6 @@
 === C45 Digital Card ===
-Version: 1.2.0
-Stable tag: 1.2.0
+Version: 1.2.1
+Stable tag: 1.2.1
 Requires at least: 6.0
 Requires PHP: 7.4
 
@@ -37,8 +37,10 @@ because administrators can still change the card address.
 == Updates ==
 Sites check GitHub (Canvas45/c45-digital-card) for new versions and show them on the Plugins screen
 like any other update. To release one:
-1. Raise the Version line in c45-digital-card.php and the Stable tag here, and commit to main.
-2. Move the "stable" branch to that commit: git push origin main:stable
+1. Raise the Version line in c45-digital-card.php and the Stable tag here, and merge that into main
+   through a pull request.
+2. On GitHub, open a new pull request from main into stable ("base: stable", "compare: main"),
+   then merge it. Both branches are protected, so changes only go in through pull requests.
 Sites only follow "stable", so work in progress on main never reaches them.
 If the repository is ever made private, each site needs a read-only GitHub token in wp-config.php:
   define( 'C45DC_GITHUB_TOKEN', 'github_pat_...' );
@@ -47,6 +49,10 @@ If the repository is ever made private, each site needs a read-only GitHub token
 If a caching plugin is on, exclude "?vcard=1" from the cache (most skip query strings by default).
 
 == Changelog ==
+= 1.2.1 =
+* Security: leads (visitor names, emails and phone numbers) are now visible to administrators only.
+* Security: the lead form's spam limit reads the visitor's real IP address behind Cloudflare, and ignores a faked header from anyone else.
+* Security: card users can only put images they uploaded themselves on a card.
 = 1.2.0 =
 * New Theme setting: Light, Dim, Dark, or Auto (follows the visitor's phone). Existing cards stay Light.
 = 1.1.1 =
