@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** Bump this when roles or capabilities change, so existing sites pick up the change. */
-define( 'C45DC_CAPS_VERSION', '1' );
+define( 'C45DC_CAPS_VERSION', '2' );
 
 /** Capability that allows changing a published card's address, owner and status. */
 define( 'C45DC_MANAGE_CAP', 'c45dc_manage_cards' );
@@ -43,6 +43,26 @@ function c45dc_all_card_caps() {
 }
 
 /**
+ * Capabilities for leads. Only administrators get them: leads hold visitors' contact details.
+ *
+ * @return string[]
+ */
+function c45dc_all_lead_caps() {
+	return array(
+		'edit_c45_leads',
+		'edit_others_c45_leads',
+		'edit_published_c45_leads',
+		'edit_private_c45_leads',
+		'publish_c45_leads',
+		'read_private_c45_leads',
+		'delete_c45_leads',
+		'delete_others_c45_leads',
+		'delete_published_c45_leads',
+		'delete_private_c45_leads',
+	);
+}
+
+/**
  * Add the Card Editor role and give administrators and editors the card capabilities.
  * Runs on activation and whenever C45DC_CAPS_VERSION changes, because uploading a new
  * version of a plugin does not run its activation hook.
@@ -60,6 +80,9 @@ function c45dc_sync_roles() {
 	$admin = get_role( 'administrator' );
 	if ( $admin ) {
 		$admin->add_cap( C45DC_MANAGE_CAP );
+		foreach ( c45dc_all_lead_caps() as $cap ) {
+			$admin->add_cap( $cap );
+		}
 	}
 
 	remove_role( C45DC_EDITOR_ROLE );
@@ -270,6 +293,8 @@ function c45dc_render_help_page() {
 		<p><?php esc_html_e( 'Click Choose image under Headshot or Logo, upload the new picture, then click Update. A square photo works best for your headshot. For the logo, crop it close to its edges and use a transparent background so it shows up as large as possible.', 'c45-digital-card' ); ?></p>
 		<h2><?php esc_html_e( 'Change your brand color', 'c45-digital-card' ); ?></h2>
 		<p><?php esc_html_e( 'Pick a color under Brand color, then click Update. Button text switches between black and white automatically so it stays easy to read.', 'c45-digital-card' ); ?></p>
+		<h2><?php esc_html_e( 'Change your theme', 'c45-digital-card' ); ?></h2>
+		<p><?php esc_html_e( 'Under Theme, pick Light, Dim or Dark, then click Update. Auto matches each visitor\'s phone, so people in dark mode see the dark version.', 'c45-digital-card' ); ?></p>
 		<h2><?php esc_html_e( 'Download your QR code', 'c45-digital-card' ); ?></h2>
 		<p><?php esc_html_e( 'In the QR code box on the right of your card, click Download SVG for printing (business cards, signs, name badges) or Download PNG for email signatures and social media.', 'c45-digital-card' ); ?></p>
 		<h2><?php esc_html_e( 'Your card address', 'c45-digital-card' ); ?></h2>

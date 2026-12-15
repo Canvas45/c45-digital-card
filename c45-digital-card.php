@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       C45 Digital Card
  * Description:       Digital business cards with a QR code. Scanning the code opens a mobile profile page with a one-tap "Save Contact" button, booking link, social links and an optional "share your info" form.
- * Version:           1.1.1
+ * Version:           1.2.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Canvas 45 Web Design
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'C45DC_VERSION', '1.1.1' );
+define( 'C45DC_VERSION', '1.2.1' );
 define( 'C45DC_FILE', __FILE__ );
 define( 'C45DC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'C45DC_URL', plugin_dir_url( __FILE__ ) );
@@ -58,11 +58,23 @@ function c45dc_field_groups() {
 			),
 		),
 		'look'    => array(
-			'label'  => __( 'Photo, logo and color', 'c45-digital-card' ),
+			'label'  => __( 'Photo, logo, color and theme', 'c45-digital-card' ),
 			'fields' => array(
 				'photo_id' => array( 'label' => 'Headshot', 'type' => 'image', 'help' => 'Square works best, at least 400 × 400 px. Also saved into the contact.' ),
 				'logo_id'  => array( 'label' => 'Logo', 'type' => 'image', 'help' => 'Shown at the top of the card. A wide logo on a transparent background works best.' ),
 				'accent'   => array( 'label' => 'Brand color', 'type' => 'color', 'default' => '#1f5f6b' ),
+				'theme'    => array(
+					'label'   => 'Theme',
+					'type'    => 'choice',
+					'default' => 'light',
+					'options' => array(
+						'light' => 'Light',
+						'dim'   => 'Dim',
+						'dark'  => 'Dark',
+						'auto'  => 'Auto',
+					),
+					'help'    => 'Auto follows the visitor\'s phone: light in light mode, dark in dark mode.',
+				),
 			),
 		),
 		'booking' => array(
@@ -221,7 +233,8 @@ function c45dc_register_post_types() {
 			'show_in_menu'    => 'edit.php?post_type=' . C45DC_CPT,
 			'show_in_rest'    => false,
 			'supports'        => array( 'title' ),
-			'capability_type' => 'post',
+			// Own capabilities, so only administrators see leads (names, emails, phone numbers).
+			'capability_type' => array( 'c45_lead', 'c45_leads' ),
 			'capabilities'    => array( 'create_posts' => 'do_not_allow' ),
 			'map_meta_cap'    => true,
 		)
@@ -305,6 +318,21 @@ function c45dc_render_field( $post_id, $key, $field ) {
 			echo '</div>';
 			break;
 
+		case 'choice':
+			echo '<fieldset class="c45dc-choices">';
+			printf( '<legend>%s</legend>', esc_html( $field['label'] ) );
+			foreach ( $field['options'] as $opt_value => $opt_label ) {
+				printf(
+					'<label class="c45dc-choice c45dc-choice-%1$s"><input type="radio" name="%2$s" value="%1$s" %3$s> <span>%4$s</span></label>',
+					esc_attr( $opt_value ),
+					esc_attr( $name ),
+					checked( $opt_value, $value, false ),
+					esc_html( $opt_label )
+				);
+			}
+			echo '</fieldset>';
+			break;
+
 		case 'color':
 			printf( '<label for="%s">%s</label>', esc_attr( $id ), esc_html( $field['label'] ) );
 			printf( '<input type="text" id="%s" name="%s" value="%s" class="c45dc-color" data-default-color="%s">', esc_attr( $id ), esc_attr( $name ), esc_attr( $value ), esc_attr( $field['default'] ) );
@@ -357,11 +385,40 @@ function c45dc_save_card( $post_id, $post ) {
 			continue;
 		}
 		$value = c45dc_sanitize( $field['type'], $input[ $key ] );
+		if ( 'choice' === $field['type'] && ! isset( $field['options'][ $value ] ) ) {
+			$value = $field['default'];
+		}
+		if ( 'image' === $field['type'] && ! c45dc_can_use_image( (int) $value, $post_id, $key ) ) {
+			continue; // Keep the current image.
+		}
 		if ( 'ga4_id' === $key && '' !== $value && ! preg_match( '/^G-[A-Z0-9]{4,20}$/i', $value ) ) {
 			$value = '';
 		}
 		update_post_meta( $post_id, '_c45dc_' . $key, $value );
 	}
+}
+
+/**
+ * Whether the current user may put this image on a card. Card managers can use any image;
+ * everyone else only images they uploaded (or the image the card already has).
+ *
+ * @param int    $attachment_id Attachment ID (0 removes the image).
+ * @param int    $post_id       Card ID.
+ * @param string $key           Field key.
+ * @return bool
+ */
+function c45dc_can_use_image( $attachment_id, $post_id, $key ) {
+	if ( 0 === $attachment_id ) {
+		return true;
+	}
+	if ( (string) $attachment_id === get_post_meta( $post_id, '_c45dc_' . $key, true ) ) {
+		return true;
+	}
+	$attachment = get_post( $attachment_id );
+	if ( ! $attachment || 'attachment' !== $attachment->post_type || ! wp_attachment_is_image( $attachment ) ) {
+		return false;
+	}
+	return current_user_can( 'edit_others_c45_cards' ) || (int) $attachment->post_author === get_current_user_id();
 }
 
 add_action( 'admin_enqueue_scripts', 'c45dc_admin_assets' );
@@ -618,7 +675,7 @@ function c45dc_handle_lead() {
 		exit;
 	}
 
-	$ip      = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+	$ip      = c45dc_client_ip();
 	$rl_key  = 'c45dc_rl_' . md5( $ip );
 	$count   = (int) get_transient( $rl_key );
 	if ( $count >= 5 ) {
@@ -676,6 +733,78 @@ function c45dc_handle_lead() {
 
 	wp_safe_redirect( add_query_arg( 'shared', '1', $back ) . '#share' );
 	exit;
+}
+
+/**
+ * The visitor's IP address, for the lead form's rate limit.
+ *
+ * Behind Cloudflare, REMOTE_ADDR is a Cloudflare server shared by many visitors, so the real
+ * address is read from the CF-Connecting-IP header. That header is only trusted when the
+ * request really came from Cloudflare; otherwise anyone could fake it to dodge the limit.
+ * If the server already restores real IPs (mod_remoteip), REMOTE_ADDR is used as is.
+ *
+ * @return string
+ */
+function c45dc_client_ip() {
+	$remote = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+	$cf     = isset( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) : '';
+	if ( $cf && filter_var( $cf, FILTER_VALIDATE_IP ) && c45dc_ip_in_ranges( $remote, c45dc_trusted_proxies() ) ) {
+		return $cf;
+	}
+	return $remote;
+}
+
+/**
+ * Proxy ranges whose CF-Connecting-IP header is trusted. Cloudflare's published list
+ * (cloudflare.com/ips). Sites behind another proxy can change it with the
+ * c45dc_trusted_proxies filter.
+ *
+ * @return string[]
+ */
+function c45dc_trusted_proxies() {
+	$ranges = array(
+		'173.245.48.0/20', '103.21.244.0/22', '103.22.200.0/22', '103.31.4.0/22', '141.101.64.0/18',
+		'108.162.192.0/18', '190.93.240.0/20', '188.114.96.0/20', '197.234.240.0/22', '198.41.128.0/17',
+		'162.158.0.0/15', '104.16.0.0/13', '104.24.0.0/14', '172.64.0.0/13', '131.0.72.0/22',
+		'2400:cb00::/32', '2606:4700::/32', '2803:f800::/32', '2405:b500::/32', '2405:8100::/32',
+		'2a06:98c0::/29', '2c0f:f248::/32',
+	);
+	return (array) apply_filters( 'c45dc_trusted_proxies', $ranges );
+}
+
+/**
+ * Whether an IPv4 or IPv6 address is inside any of the given CIDR ranges.
+ *
+ * @param string   $ip     Address.
+ * @param string[] $ranges CIDR ranges.
+ * @return bool
+ */
+function c45dc_ip_in_ranges( $ip, $ranges ) {
+	$addr = @inet_pton( $ip ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+	if ( false === $addr ) {
+		return false;
+	}
+	foreach ( $ranges as $range ) {
+		$parts = explode( '/', (string) $range, 2 );
+		$net   = @inet_pton( $parts[0] ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+		if ( false === $net || strlen( $net ) !== strlen( $addr ) ) {
+			continue;
+		}
+		$bits  = isset( $parts[1] ) ? (int) $parts[1] : strlen( $net ) * 8;
+		$bytes = intdiv( $bits, 8 );
+		if ( substr( $addr, 0, $bytes ) !== substr( $net, 0, $bytes ) ) {
+			continue;
+		}
+		$rest = $bits % 8;
+		if ( 0 === $rest ) {
+			return true;
+		}
+		$mask = chr( ( 0xff << ( 8 - $rest ) ) & 0xff );
+		if ( ( $addr[ $bytes ] & $mask ) === ( $net[ $bytes ] & $mask ) ) {
+			return true;
+		}
+	}
+	return false;
 }
 
 function c45dc_render_lead_box( $post ) {
